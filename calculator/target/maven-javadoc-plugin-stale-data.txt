@@ -1,0 +1,51 @@
+@options
+@packages
+@argfile
+-encoding
+'UTF-8'
+-protected
+-source
+'11'
+-sourcepath
+'C:/Users/zaynr/eclipse-workspace/calculator/src/main/java'
+-author
+-bottom
+'Copyright &#169; 2022. All rights reserved.'
+-charset
+'UTF-8'
+-d
+'C:/Users/zaynr/eclipse-workspace/calculator/target/site/apidocs'
+-docencoding
+'UTF-8'
+-doctitle
+'Calculator Project 0.0.1-SNAPSHOT API'
+-linkoffline
+'https://docs.oracle.com/en/java/javase/11/docs/api' 'C:/Users/zaynr/eclipse-workspace/calculator/target/javadoc-bundle-options'
+-use
+-version
+-windowtitle
+'Calculator Project 0.0.1-SNAPSHOT API'
+calculator
+'C:/Users/zaynr/eclipse-workspace/calculator/src/main/java/calculator/BadTypeException.java'
+'C:/Users/zaynr/eclipse-workspace/calculator/src/main/java/calculator/Entry.java'
+'C:/Users/zaynr/eclipse-workspace/calculator/src/main/java/calculator/Stack.java'
+'C:/Users/zaynr/eclipse-workspace/calculator/src/main/java/calculator/Symbol.java'
+'C:/Users/zaynr/eclipse-workspace/calculator/src/main/java/calculator/Type.java'
+C:\Users\zaynr\eclipse-workspace\calculator\src\main\java = 1665202622082
+C:\Users\zaynr\eclipse-workspace\calculator\target\site\apidocs\allclasses-index.html = 1666017415049
+C:\Users\zaynr\eclipse-workspace\calculator\target\site\apidocs\allpackages-index.html = 1666017415053
+C:\Users\zaynr\eclipse-workspace\calculator\target\site\apidocs\element-list = 1666017414972
+C:\Users\zaynr\eclipse-workspace\calculator\target\site\apidocs\help-doc.html = 1666017415078
+C:\Users\zaynr\eclipse-workspace\calculator\target\site\apidocs\index-all.html = 1666017415071
+C:\Users\zaynr\eclipse-workspace\calculator\target\site\apidocs\index.html = 1666017415073
+C:\Users\zaynr\eclipse-workspace\calculator\target\site\apidocs\jquery-ui.overrides.css = 1666017415108
+C:\Users\zaynr\eclipse-workspace\calculator\target\site\apidocs\member-search-index.js = 1666017415057
+C:\Users\zaynr\eclipse-workspace\calculator\target\site\apidocs\module-search-index.js = 1666017415054
+C:\Users\zaynr\eclipse-workspace\calculator\target\site\apidocs\overview-tree.html = 1666017415035
+C:\Users\zaynr\eclipse-workspace\calculator\target\site\apidocs\package-search-index.js = 1666017415055
+C:\Users\zaynr\eclipse-workspace\calculator\target\site\apidocs\script.js = 1666017415081
+C:\Users\zaynr\eclipse-workspace\calculator\target\site\apidocs\search.js = 1666017415084
+C:\Users\zaynr\eclipse-workspace\calculator\target\site\apidocs\serialized-form.html = 1666017414997
+C:\Users\zaynr\eclipse-workspace\calculator\target\site\apidocs\stylesheet.css = 1666017415080
+C:\Users\zaynr\eclipse-workspace\calculator\target\site\apidocs\tag-search-index.js = 1666017415058
+C:\Users\zaynr\eclipse-workspace\calculator\target\site\apidocs\type-search-index.js = 1666017415056
