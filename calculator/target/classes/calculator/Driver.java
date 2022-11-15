@@ -17,7 +17,7 @@ public class Driver extends Application {
   @Override
   public void start(Stage primaryStage) throws Exception {
     Pane pane = FXMLLoader.load(getClass().getResource("GUIView.fxml"));
-    Scene scene = new Scene(pane, 500, 500);
+    Scene scene = new Scene(pane, 430, 218);
     primaryStage.setScene(scene);
     primaryStage.show();
 
