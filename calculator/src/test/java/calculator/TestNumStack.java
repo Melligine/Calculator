@@ -12,5 +12,16 @@ class TestNumStack {
   public void setup() {
     numStack = new NumStack();
   }
+  
+  @Test
+  void isEmptyTest() {
+    assertTrue(numStack.isEmpty());
+  }
+  
+  @Test
+  void pushTest() {
+    numStack.push(7f);
+    assertFalse(numStack.isEmpty());
+  }
 
 }

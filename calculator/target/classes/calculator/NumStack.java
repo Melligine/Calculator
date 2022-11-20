@@ -11,12 +11,15 @@ public class NumStack {
   }
 
   public void push(float i) {
+    numStack.push(new Entry(i));
   }
 
   public Entry pop() {
+    return (null);
   }
 
   public boolean isEmpty() {
+    return numStack.size() == 0;
   }
 
 }
