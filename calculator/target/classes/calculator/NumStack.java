@@ -15,7 +15,7 @@ public class NumStack {
   }
 
   public Entry pop() {
-    return (null);
+    return numStack.pop();
   }
 
   public boolean isEmpty() {
