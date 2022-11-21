@@ -26,9 +26,15 @@ public class OpStack {
   public void push(Symbol i) {
     opStack.push(new Entry(i));
   }
-
-  public Symbol pop() {
-    return null;
+  
+  /**
+   * The pop method removes a symbol from the top of the stack.
+   * 
+   * @return opStack.pop() returns popped object.
+   * @throws BadTypeException when there is a bad type exception when wrong type is used.
+   */
+  public Symbol pop() throws BadTypeException {
+    return opStack.pop().getSymbol();
   }
   
   /**
