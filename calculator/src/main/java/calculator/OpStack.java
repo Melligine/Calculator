@@ -1,20 +1,41 @@
 package calculator;
 
+/**
+ * The OpStack implements a stack of symbols.
+ * 
+ * @author Zayn Rashid
+ *
+ */
 public class OpStack {
 
   private Stack opStack;
-
+  
+  /**
+   * Constructor to initialise opStack.
+   * 
+   */
   public OpStack() {
     this.opStack = new Stack();
   }
-
+  
+  /**
+   * The push method pushes an element on to the top of the stack.
+   * 
+   * @param i Symbol being pushed
+   */
   public void push(Symbol i) {
+    opStack.push(new Entry(i));
   }
 
   public Symbol pop() {
     return null;
   }
-
+  
+  /**
+   * The isEmpty method checks if the stack is empty.
+   * 
+   * @return opStack.size() == 0 checks if the stack is empty.
+   */
   public boolean isEmpty() {
     return opStack.size() == 0;
   }
