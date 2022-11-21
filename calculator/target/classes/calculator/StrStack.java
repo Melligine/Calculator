@@ -27,8 +27,14 @@ public class StrStack {
     strStack.push(new Entry(i));
   }
   
-  public String pop() {
-    return null;
+  /**
+   * The pop method removes an element from the top of the stack.
+   * 
+   * @return strStack.pop().getString returns popped object.
+   * @throws BadTypeException when there is a bad type exception when wrong type is used.
+   */
+  public String pop() throws BadTypeException {
+    return strStack.pop().getString();
   }
   
   /**
