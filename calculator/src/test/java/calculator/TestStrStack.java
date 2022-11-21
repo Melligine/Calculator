@@ -20,5 +20,15 @@ class TestStrStack {
   void isEmptyTest() {
     assertTrue(strStack.isEmpty(), "this tests if a stack is empty");
   }
+  
+  // Test 2
+  // Tests if a stack is not empty after a string has been pushed into it.
+  // Should pass when the stack is not empty.
+  @Test
+  void pushTest() {
+    strStack.push("Test");
+    assertFalse(strStack.isEmpty(), "This tests if a stack is not empty");
+  }
+  
 
 }

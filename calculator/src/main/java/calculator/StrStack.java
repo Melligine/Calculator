@@ -18,7 +18,13 @@ public class StrStack {
     this.strStack = new Stack();
   }
   
+  /**
+   * The push method pushes an element on to the top of the stack.
+   * 
+   * @param i String being pushed.
+   */
   public void push(String i) {
+    strStack.push(new Entry(i));
   }
   
   public String pop() {
