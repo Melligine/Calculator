@@ -36,6 +36,16 @@ class TestRevPolishCalc {
     assertEquals(47.0f, revPolishCalc.evaluate("18 6 / 3 + 27 9 / 12 + 3 - - 53 +"));
   }
   
+  @Test
+  public void divideByZeroTest() throws InvalidExpressionException {
+    assertThrows(InvalidExpressionException.class, () -> revPolishCalc.evaluate("/ 0"));
+  }
+  
+  @Test
+  public void expressionLengthTest() throws InvalidExpressionException {
+    assertThrows(InvalidExpressionException.class, () -> revPolishCalc.evaluate("17 *"));
+  }
+  
   
 
 }
