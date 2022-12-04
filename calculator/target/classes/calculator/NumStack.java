@@ -1,5 +1,7 @@
 package calculator;
 
+import java.util.EmptyStackException;
+
 /**
  * The NumStack Class implements a stack of integer values.
  * 
@@ -32,7 +34,7 @@ public class NumStack {
    * 
    * @return numStack.pop() returns popped object.
    */
-  public float pop() throws BadTypeException {
+  public float pop() throws BadTypeException, EmptyStackException {
     return numStack.pop().getValue();
   }
   
