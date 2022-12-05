@@ -45,7 +45,9 @@ public class Stack {
       throw new EmptyStackException();
     }
     size--;
-    return value.get(size);
+    Entry popped = value.get(size);
+    value.remove(size);
+    return popped;
   }
 
   /**

@@ -1,5 +1,7 @@
 package calculator;
 
+import java.util.EmptyStackException;
+
 /**
  * The OpStack implements a stack of symbols.
  * 
@@ -33,7 +35,7 @@ public class OpStack {
    * @return opStack.pop() returns popped object.
    * @throws BadTypeException when there is a bad type exception when wrong type is used.
    */
-  public Symbol pop() throws BadTypeException {
+  public Symbol pop() throws BadTypeException, EmptyStackException {
     return opStack.pop().getSymbol();
   }
   

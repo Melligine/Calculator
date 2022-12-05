@@ -1,5 +1,7 @@
 package calculator;
 
+import java.util.EmptyStackException;
+
 /**
  * The StrStack implements a stack of strings.
  * 
@@ -33,7 +35,7 @@ public class StrStack {
    * @return strStack.pop().getString returns popped object.
    * @throws BadTypeException when there is a bad type exception when wrong type is used.
    */
-  public String pop() throws BadTypeException {
+  public String pop() throws BadTypeException, EmptyStackException {
     return strStack.pop().getString();
   }
   
