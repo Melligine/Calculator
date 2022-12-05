@@ -1,10 +1,20 @@
 package calculator;
 
+/**
+ * This class evaluates Reverse polish string expressions. 
+ * 
+ * @author Zayn Rashid
+ *
+ */
 public class RevPolishCalc implements Calculator {
 
   public NumStack values = new NumStack();
   
-
+  /**
+   * the evaluate() method takes a string expression and returns the answer to it.
+   * @param what   String expression
+   * @return result
+   */
   public float evaluate(String what) throws InvalidExpressionException, BadTypeException {
     
     String[] expression = what.split(" ");
