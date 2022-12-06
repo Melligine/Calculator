@@ -49,5 +49,16 @@ class TestStrStack {
   void popExceptionTest() {
     assertThrows(EmptyStackException.class, () -> strStack.pop(),"This tests if an exception is thrown if you pop an empty stack");
   }
+  
+  // Test 5
+  // Tests if top() does not remove something from the top of the stack
+  // Should pass when numstack.top(); gives a False.
+  @Test
+  void pushThenTop() throws BadTypeException{
+    strStack.push("Test");
+    assertFalse(strStack.isEmpty(), "This tests if a stack is not empty");
+    strStack.top();
+    assertFalse(strStack.isEmpty(), "This tests if a stack is not empty after using top()");
+  }
 
 }

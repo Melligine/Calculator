@@ -48,4 +48,13 @@ public class StrStack {
     return strStack.size() == 0;
   }
   
+  /**
+   * Top method returns object at the top of the stack.
+   * 
+   * @return topStack returns object at the top of the stack.
+   */
+  public String top() throws BadTypeException, EmptyStackException {
+    return strStack.top().getString();
+  }
+  
 }

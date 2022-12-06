@@ -47,4 +47,13 @@ public class OpStack {
   public boolean isEmpty() {
     return opStack.size() == 0;
   }
+  
+  /**
+   * Top method returns object at the top of the stack.
+   * 
+   * @return topStack returns object at the top of the stack.
+   */
+  public Symbol top() throws BadTypeException, EmptyStackException {
+    return opStack.top().getSymbol();
+  }
 }

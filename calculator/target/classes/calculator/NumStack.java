@@ -46,5 +46,15 @@ public class NumStack {
   public boolean isEmpty() {
     return numStack.size() == 0;
   }
+    
+  /**
+   * Top method returns object at the top of the stack.
+   * 
+   * @return topStack returns object at the top of the stack.
+   */
+  public float top() throws BadTypeException, EmptyStackException {
+    return numStack.top().getValue();
+  }
+  
 
 }
