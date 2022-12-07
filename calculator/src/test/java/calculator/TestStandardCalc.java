@@ -20,4 +20,12 @@ class TestStandardCalc {
     assertTrue(standardCalc instanceof Calculator);
   }
   
+  //Test 2
+  //Tests if an expression has a division by 0 in it.
+  //Should pass when an exception is thrown if there is a division by 0 in an exception.
+  @Test
+  public void divideByZeroTest() throws InvalidExpressionException {
+    assertThrows(InvalidExpressionException.class, () -> standardCalc.evaluate("/ 0"), "This tests if there is a division by 0 in an expression.");
+  }
+  
 }

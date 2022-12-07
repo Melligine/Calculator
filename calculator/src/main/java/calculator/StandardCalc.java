@@ -12,6 +12,10 @@ public class StandardCalc implements Calculator {
     String[] expression = what.split(" ");
     Stack stack = new Stack();
     StringBuilder string = new StringBuilder();
+    
+    if (what.contains("/ 0")) {
+      throw new InvalidExpressionException("Invalid Expression, you cannot divide by 0.");
+    }
 
     return rpCalc.evaluate(string.toString());
   } 
