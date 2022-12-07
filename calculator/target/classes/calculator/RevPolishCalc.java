@@ -22,9 +22,7 @@ public class RevPolishCalc implements Calculator {
     
     if (what.contains("/ 0")) {
       throw new InvalidExpressionException("Invalid Expression, you cannot divide by 0.");
-    } else if (expression.length < 3) {
-      throw new InvalidExpressionException("Invalid Expression, not long enough.");
-    }
+    } 
 
     for (String number : expression) {
       float number1;

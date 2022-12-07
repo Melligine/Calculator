@@ -8,17 +8,17 @@ public class StandardCalc implements Calculator {
 
   public float evaluate(String what) throws InvalidExpressionException, BadTypeException {
 
-    String operators = ("+-/*");
+    String operators = ("+-*/");
     String[] expression = what.split(" ");
-    Stack stack = new Stack();
     StringBuilder string = new StringBuilder();
+    Symbol symInvalid = Symbol.INVALID;
     
     if (what.contains("/ 0")) {
       throw new InvalidExpressionException("Invalid Expression, you cannot divide by 0.");
     } else if (expression.length < 3) {
       throw new InvalidExpressionException("Invalid Expression, not long enough.");
-    }
-
+    } 
+    
     return rpCalc.evaluate(string.toString());
   } 
 
