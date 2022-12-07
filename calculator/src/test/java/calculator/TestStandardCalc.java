@@ -28,4 +28,12 @@ class TestStandardCalc {
     assertThrows(InvalidExpressionException.class, () -> standardCalc.evaluate("/ 0"), "This tests if there is a division by 0 in an expression.");
   }
   
+  //Test 5
+  //Tests if an expression is too short.
+  //Should pass when an exception is thrown if the expression is too short.
+  @Test
+  public void expressionLengthTest() throws InvalidExpressionException {
+    assertThrows(InvalidExpressionException.class, () -> standardCalc.evaluate("17 *"), "This tests if the expression length is too small.");
+  }
+  
 }
