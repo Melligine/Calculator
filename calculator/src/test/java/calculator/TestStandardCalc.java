@@ -48,5 +48,4 @@ class TestStandardCalc {
     assertEquals(2.0f, standardCalc.evaluate("1 + 1"), "This tests an infix expression and sees if it can be correctly evaluated.");
     assertEquals(7.0f, standardCalc.evaluate("3 + 4"), "This tests an infix expression and sees if it can be correctly evaluated.");
   }
-  
 }

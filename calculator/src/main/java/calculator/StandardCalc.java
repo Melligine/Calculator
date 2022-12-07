@@ -17,7 +17,11 @@ public class StandardCalc implements Calculator {
       throw new InvalidExpressionException("Invalid Expression, you cannot divide by 0.");
     } else if (expression.length < 3) {
       throw new InvalidExpressionException("Invalid Expression, not long enough.");
-    } 
+    }
+    
+    for (String number : expression) {
+      Symbol symbol = Symbol.toSymbol(number);
+    }
     
     return rpCalc.evaluate(string.toString());
   } 
