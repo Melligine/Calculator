@@ -29,4 +29,19 @@ public enum Symbol {
   public String toString() {
     return this.symbol;
   }
+  
+  /**
+   * Reverse tostring, returns the symbol represented by the string provided. 
+   * 
+   * @param string represented by string
+   * @return symbol
+   */
+  public static Symbol toSymbol(String string) {
+    for (Symbol symbol : Symbol.values()) {
+      if (symbol.toString().equals(string)) {
+        return symbol;
+      }
+    }
+    return Symbol.INVALID;
+  }
 }
