@@ -38,7 +38,6 @@ public class StandardCalc implements Calculator {
     }
     string.append(values.pop()).append(" ");
     string.deleteCharAt(string.length() - 1);
-    System.out.println(string);
     return rpCalc.evaluate(string.toString());
   } 
 

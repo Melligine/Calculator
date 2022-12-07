@@ -42,10 +42,43 @@ class TestStandardCalc {
   //Checks if a simple expression given can be correctly evaluated.
   //Should pass when the correct result is given from the evaluated expression.
   @Test
-  public void addNumbersTest() throws InvalidExpressionException, BadTypeException {
+  public void addTwoNumbersTest() throws InvalidExpressionException, BadTypeException {
     assertEquals(5.0f, standardCalc.evaluate("3 + 2"), "This tests an infix expression and sees if it can be correctly evaluated.");
     assertEquals(11.0f, standardCalc.evaluate("6 + 5"), "This tests an infix expression and sees if it can be correctly evaluated.");
     assertEquals(2.0f, standardCalc.evaluate("1 + 1"), "This tests an infix expression and sees if it can be correctly evaluated.");
     assertEquals(7.0f, standardCalc.evaluate("3 + 4"), "This tests an infix expression and sees if it can be correctly evaluated.");
+  }
+  
+  //Test 5
+  //Checks if a simple expression given can be correctly evaluated.
+  //Should pass when the correct result is given from the evaluated expression.
+  @Test
+  public void divideTwoNumbersTest() throws InvalidExpressionException, BadTypeException {
+    assertEquals(2.0f, standardCalc.evaluate("4 / 2"), "This tests an infix expression and sees if it can be correctly evaluated.");
+    assertEquals(2.0f, standardCalc.evaluate("12 / 6"), "This tests an infix expression and sees if it can be correctly evaluated.");
+    assertEquals(3.0f, standardCalc.evaluate("9 / 3"), "This tests an infix expression and sees if it can be correctly evaluated.");
+    assertEquals(4.0f, standardCalc.evaluate("8 / 2"), "This tests an infix expression and sees if it can be correctly evaluated.");
+  }
+  
+  //Test 6
+  //Checks if a simple expression given can be correctly evaluated.
+  //Should pass when the correct result is given from the evaluated expression.
+  @Test
+  public void minusTwoNumbersTest() throws InvalidExpressionException, BadTypeException {
+    assertEquals(2.0f, standardCalc.evaluate("4 - 2"), "This tests an infix expression and sees if it can be correctly evaluated.");
+    assertEquals(12.0f, standardCalc.evaluate("15 - 3"), "This tests an infix expression and sees if it can be correctly evaluated.");
+    assertEquals(4.0f, standardCalc.evaluate("10 - 6"), "This tests an infix expression and sees if it can be correctly evaluated.");
+    assertEquals(9.0f, standardCalc.evaluate("17 - 8"), "This tests an infix expression and sees if it can be correctly evaluated.");
+  }
+  
+  //Test 7
+  //Checks if a simple expression given can be correctly evaluated.
+  //Should pass when the correct result is given from the evaluated expression.
+  @Test
+  public void multiplyTwoNumbersTest() throws InvalidExpressionException, BadTypeException {
+    assertEquals(8.0f, standardCalc.evaluate("4 * 2"), "This tests an infix expression and sees if it can be correctly evaluated.");
+    assertEquals(36.0f, standardCalc.evaluate("6 * 6"), "This tests an infix expression and sees if it can be correctly evaluated.");
+    assertEquals(9.0f, standardCalc.evaluate("3 * 3"), "This tests an infix expression and sees if it can be correctly evaluated.");
+    assertEquals(4.0f, standardCalc.evaluate("2 * 2"), "This tests an infix expression and sees if it can be correctly evaluated.");
   }
 }
