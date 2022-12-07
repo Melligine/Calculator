@@ -21,8 +21,24 @@ public class StandardCalc implements Calculator {
     
     for (String number : expression) {
       Symbol symbol = Symbol.toSymbol(number);
+      
+      if (number.matches("[0-9]+")) {
+        string.append(number).append(" ");
+      } else if (number.equals("+") || number.equals("-") || number.equals("*") 
+          || number.equals("/")) {
+        values.push(symbol);
+      } else if (number.equals("(")) {
+        values.push(symbol); 
+      } else if (number.equals(")")) {
+        while (!values.isEmpty() && !values.top().equals(Symbol.LEFT_BRACKET)) {
+          string.append(values.pop()).append(" ");
+        }
+        values.pop();
+      } 
     }
-    
+    string.append(values.pop()).append(" ");
+    string.deleteCharAt(string.length() - 1);
+    System.out.println(string);
     return rpCalc.evaluate(string.toString());
   } 
 
