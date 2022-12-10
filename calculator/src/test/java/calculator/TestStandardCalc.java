@@ -81,4 +81,26 @@ class TestStandardCalc {
     assertEquals(9.0f, standardCalc.evaluate("3 * 3"), "This tests an infix expression and sees if it can be correctly evaluated.");
     assertEquals(4.0f, standardCalc.evaluate("2 * 2"), "This tests an infix expression and sees if it can be correctly evaluated.");
   }
+  
+  //Test 8
+  //Checks if a simple expression with brackets given can be correctly evaluated.
+  //Should pass when the correct result is given from the evaluated expression.
+  @Test
+  public void multipleNumbersWithBracketsTest() throws InvalidExpressionException, BadTypeException {
+    assertEquals(10.0f, standardCalc.evaluate("( 5 + 2 ) + 3"), "This tests an infix expression with brackets and sees if it can be correctly evaluated.");
+    assertEquals(8.0f, standardCalc.evaluate("( 2 * 2 ) * 2"), "This tests an infix expression with brackets and sees if it can be correctly evaluated.");
+    assertEquals(5.0f, standardCalc.evaluate("( 10 - 3 ) - 2"), "This tests an infix expression and sees if it can be correctly evaluated.");
+    assertEquals(2.0f, standardCalc.evaluate("( 8 / 2 ) / 2"), "This tests an infix expression and sees if it can be correctly evaluated.");
+  }
+  
+  //Test 
+  //Checks if a simple expression without brackets given can be correctly evaluated.
+  //Should pass when the correct result is given from the evaluated expression.
+  @Test
+  public void multipleNumbersWithoutBracketsTest() throws InvalidExpressionException, BadTypeException {
+    assertEquals(8.0f, standardCalc.evaluate("2 + 2 + 2 + 2"), "This tests a long infix expression without brackets and sees if it can be correctly evaluated.");
+    assertEquals(27.0f, standardCalc.evaluate("3 * 3 * 3"), "This tests a long infix expression without brackets and sees if it can be correctly evaluated.");
+    assertEquals(4.0f, standardCalc.evaluate("8 / 4 / 2"), "This tests a long infix expression without brackets and sees if it can be correctly evaluated.");
+    assertEquals(9.0f, standardCalc.evaluate("10 - 4 - 3"), "This tests a long infix expression without brackets and sees if it can be correctly evaluated.");
+  }
 }
