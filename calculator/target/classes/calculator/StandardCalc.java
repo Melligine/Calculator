@@ -1,11 +1,24 @@
 package calculator;
 
+/**
+ * This class is an implementation of the Calculator interface and uses a shunting yard algorithm 
+ * to convert infix to reverse polish which is then calculated by RevPolishCalc.
+ * 
+ * @author Zayn Rashid
+ *
+ */
 public class StandardCalc implements Calculator {
 
   public OpStack values = new OpStack();
   public RevPolishCalc rpCalc = new RevPolishCalc();
   public char ch = ' ';
   
+  /**
+   * This method sets the precedence of each operator and is used to see
+   * what operation the calculator should do first.
+   * @param ch is the the operator being checked.
+   * @return The precedence of operator.
+   */
   public int getPrecedence(String ch) {
     if (ch == "+" || ch == "-") {
       return 1;
@@ -16,14 +29,25 @@ public class StandardCalc implements Calculator {
     }
   }
   
-  public boolean leftAssociativity(String ch) {
+  /**
+   * This checks if the operator given is actually an operator.
+   * @param ch is the operator being checked.
+   * @return True if it is an operator and False if it is not.
+   */
+  public boolean operatorCheck(String ch) {
     if (ch == "+" || ch == "-" || ch == "/" || ch == "*") {
       return true;
     } else {
       return false;
     }
   }
-
+  
+  /**
+   * Converts an Infix expression to reverse polish.
+   * @return the fully evaluated equation that had been converted to reverse polish.
+   * @throws InvalidExpressionException when the expression is invalid.
+   * @throws BadTypeException when the wrong type is used.
+   */
   public float evaluate(String what) throws InvalidExpressionException, BadTypeException {
 
     String operators = ("+-*/");
@@ -52,7 +76,7 @@ public class StandardCalc implements Calculator {
         values.pop();
       } else {
         while (!values.isEmpty() && getPrecedence(number) <= getPrecedence(values.top().toString()) 
-            && leftAssociativity(number)) {
+            && operatorCheck(number)) {
           string.append(values.pop()).append(" ");
         }
         values.push(symbol);

@@ -93,7 +93,7 @@ class TestStandardCalc {
     assertEquals(2.0f, standardCalc.evaluate("( 8 / 2 ) / 2"), "This tests an infix expression and sees if it can be correctly evaluated.");
   }
   
-  //Test 
+  //Test 9
   //Checks if a simple expression without brackets given can be correctly evaluated.
   //Should pass when the correct result is given from the evaluated expression.
   @Test
@@ -102,5 +102,16 @@ class TestStandardCalc {
     assertEquals(27.0f, standardCalc.evaluate("3 * 3 * 3"), "This tests a long infix expression without brackets and sees if it can be correctly evaluated.");
     assertEquals(4.0f, standardCalc.evaluate("8 / 4 / 2"), "This tests a long infix expression without brackets and sees if it can be correctly evaluated.");
     assertEquals(9.0f, standardCalc.evaluate("10 - 4 - 3"), "This tests a long infix expression without brackets and sees if it can be correctly evaluated.");
+  }
+  
+//Test 10
+  //Checks if a complicated expression can be correctly evaluated.
+  //Should pass when the correct result is given from the evaluated expression.
+  @Test
+  public void complicatedExpresionsTest() throws InvalidExpressionException, BadTypeException {
+    assertEquals(63.0f, standardCalc.evaluate("( 5 * ( 6 + 7 ) ) - 2 "), "This tests a complicated infix expression and sees if it can be correctly evaluated.");
+    assertEquals(65.0f, standardCalc.evaluate("( ( ( 24 / 6 ) + ( 12 - 3 ) ) * 5 )"), "This tests a complicated infix expression and sees if it can be correctly evaluated.");
+    assertEquals(17.0f, standardCalc.evaluate("( ( ( 7 - 4 ) * 5 ) + 2 )"), "This tests a complicated infix expression and sees if it can be correctly evaluated.");
+    assertEquals(15.0f, standardCalc.evaluate("( ( 50 / ( 6 + 4 ) ) * 3 )"), "This tests a complicated infix expression and sees if it can be correctly evaluated.");
   }
 }
