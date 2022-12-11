@@ -36,4 +36,32 @@ public class CalcController {
       isInfix = true;
     }
   }
+  
+  /**
+   * This method interacts with the current view being shown.
+   * @param myView is the view which will be shown.
+   * @throws BadTypeException when the type is invalid.
+   * @throws InvalidExpressionException when the expression is invalid.
+   */
+  public void view(ViewInterface myView) throws BadTypeException, InvalidExpressionException{
+    view = myView;
+    myView.addCalcObserver(() -> {
+      try {
+        calculate();
+      } catch (BadTypeException e) {
+        e.printStackTrace();
+      } catch (InvalidExpressionException e) {
+        e.printStackTrace();
+      }
+    });
+    myView.addTypeObserver(type -> {
+      try {
+        expressionType(type);
+      } catch (BadTypeException e) {
+        e.printStackTrace();
+      } catch (InvalidExpressionException e) {
+        e.printStackTrace();
+      }
+    });
+  }
 }
