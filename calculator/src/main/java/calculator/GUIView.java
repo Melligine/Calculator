@@ -9,7 +9,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 
 /**
- * GuiView controls what happens in the GUI as well as being responisble for creating it.
+ * GuiView controls what happens in the GUI as well as being responsible for creating it.
  * @author Zayn Rashid
  *
  */

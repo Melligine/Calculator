@@ -4,16 +4,19 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.Pane?>
-
 
 <BorderPane fx:id="borderPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="218.0" prefWidth="426.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1">
    <left>
       <Pane fx:id="mainPane" prefHeight="289.0" prefWidth="430.0" style="-fx-background-color: violet;" BorderPane.alignment="CENTER">
          <children>
-            <RadioButton fx:id="infixButton" layoutX="14.0" layoutY="143.0" mnemonicParsing="false" text="Infix" />
-            <RadioButton fx:id="reversePolishButton" layoutX="14.0" layoutY="176.0" mnemonicParsing="false" text="Reverse Polish" />
+            <RadioButton fx:id="infixButton" layoutX="14.0" layoutY="143.0" mnemonicParsing="false" selected="true" text="Infix">
+               <toggleGroup>
+                  <ToggleGroup fx:id="calculatorType" />
+               </toggleGroup></RadioButton>
+            <RadioButton fx:id="reversePolishButton" layoutX="14.0" layoutY="176.0" mnemonicParsing="false" text="Reverse Polish" toggleGroup="$calculatorType" />
             <Button fx:id="calculateButton" layoutX="176.0" layoutY="152.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="74.0" text="Calculate" />
             <TextField fx:id="expressionTextBox" layoutX="139.0" layoutY="55.0" promptText="Expression" />
             <Label fx:id="calcTitle" layoutX="186.0" layoutY="14.0" text="Calculator" />
