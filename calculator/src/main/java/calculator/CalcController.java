@@ -12,8 +12,28 @@ public class CalcController {
   ViewInterface view;
   boolean isInfix;
   
-  private void calculate() throws BadTypeException, InvalidExpressionException {
+  /**
+   * This method handles the result of the expression being calculated.
+   * @throws BadTypeException when the type is invalid.
+   * @throws InvalidExpressionException when the expression is invalid.
+   */
+  public void calculate() throws BadTypeException, InvalidExpressionException {
     float result = model.evaluate(view.getExpression(), isInfix);
     view.setAnswer(Float.toString(result));
+  }
+  
+  /**
+   * This method tells the user what type the calculator is currently using.
+   * @param type which is being compared to the calculator type reverse polish.
+   * @throws BadTypeException when the type is invalid.
+   * @throws InvalidExpressionException when the expression is invalid.
+   */
+  public void expressionType(OpType type) throws BadTypeException, InvalidExpressionException {
+    view.setAnswer("The type has now changed to " + type);
+    if (type.equals(OpType.REVPOLISH)) {
+      isInfix = false;
+    } else {
+      isInfix = true;
+    }
   }
 }
