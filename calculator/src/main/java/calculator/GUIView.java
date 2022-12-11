@@ -8,7 +8,12 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 
-public class GUIView {
+/**
+ * GuiView controls what happens in the GUI as well as being responisble for creating it.
+ * @author Zayn Rashid
+ *
+ */
+public class GuiView {
 
     @FXML
     private Label answerText;

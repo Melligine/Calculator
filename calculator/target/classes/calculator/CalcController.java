@@ -43,7 +43,7 @@ public class CalcController {
    * @throws BadTypeException when the type is invalid.
    * @throws InvalidExpressionException when the expression is invalid.
    */
-  public void view(ViewInterface myView) throws BadTypeException, InvalidExpressionException{
+  public void view(ViewInterface myView) throws BadTypeException, InvalidExpressionException {
     view = myView;
     myView.addCalcObserver(() -> {
       try {
