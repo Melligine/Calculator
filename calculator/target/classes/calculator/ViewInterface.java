@@ -14,23 +14,23 @@ public interface ViewInterface {
    * Takes the users input and returns it as a string.
    * @return The expression from the user.
    */
-  String getExpression();
+  public String getExpression();
   
   /**
    * setAnswer returns the answer of the user as a string.
    * @param answer which is the result of the expression.
    */
-  void setAnswer(String answer);
+  public void setAnswer(String answer);
   
   /**
    * addCalcObserver is used in the controller to observe the calculation.
    * @param observer which is what does the observing.
    */
-  void addCalcObserver(Runnable observer);
+  public void addCalcObserver(Runnable observer);
   
   /**
    * addTypeObserver is used in the controller to observe the type being change.
    * @param consumer which is what does the observing.
    */
-  void addTypeObserver(Consumer<OpType> consumer);
+  public void addTypeObserver(Consumer<OpType> consumer);
 }

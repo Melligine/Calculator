@@ -11,4 +11,9 @@ public class CalcController {
   CalcModel model = new CalcModel();
   ViewInterface view;
   boolean isInfix;
+  
+  private void calculate() throws BadTypeException, InvalidExpressionException {
+    float result = model.evaluate(view.getExpression(), isInfix);
+    view.setAnswer(Float.toString(result));
+  }
 }
