@@ -23,7 +23,7 @@ public class CalcModel {
     if (infix) {
       return standardCalc.evaluate(what);
     } else {
-      return 0;
+      return revPolishCalc.evaluate(what);
     }
 
   }
