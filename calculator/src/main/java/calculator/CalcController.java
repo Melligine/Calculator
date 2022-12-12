@@ -4,18 +4,30 @@ package calculator;
  * The purpose of the CalcCOntroller is to create a view and model and 
  * adds itself as an observer to the view that changes can be
  * observed.
- * @author Zayn Rashid
+ * adapted from dave's code in MVC-separated found in https://moodle.royalholloway.ac.uk/course/view.php?id=1470&sectionid=141860
+ * File name: $HeadURL: https://svn.cs.rhul.ac.uk/personal/dave/CS2800Examples/MVC-separated/trunk/src/main/java/calculator/cs2800/Controller.java $
+ * @author dave adapted by Zayn Rashid
  *
  */
 public class CalcController {
   CalcModel model;
   ViewInterface view;
   boolean isInfix = true;
+  
+  /**
+   * constructor for CalcModel.
+   */
+  public CalcController() {
+    model = new CalcModel();
+  }
 
-  public CalcController(CalcModel model2, ViewInterface view2) {
-    model = model2;
-    view = view2;
-    System.out.println("REached view try block");
+  /**
+   * constructor for the ViewInterface and CalcModel.
+   * @param view is what allows us to call ViewInterface
+   */
+  public CalcController(ViewInterface view) {
+    model = new CalcModel();
+    this.view = view;
     try {
       view(view);
     } catch (BadTypeException | InvalidExpressionException e) {
@@ -60,19 +72,15 @@ public class CalcController {
     myView.addCalcObserver(() -> {
       try {
         calculate();
-      } catch (BadTypeException e) {
-        e.printStackTrace();
-      } catch (InvalidExpressionException e) {
-        e.printStackTrace();
+      } catch (BadTypeException | InvalidExpressionException e) {
+        view.setAnswer("Invalid");
       }
     });
-    myView.addTypeObserver(type -> {
+    myView.addTypeObserver(t -> {
       try {
-        expressionType(type);
-      } catch (BadTypeException e) {
-        e.printStackTrace();
-      } catch (InvalidExpressionException e) {
-        e.printStackTrace();
+        expressionType(t);
+      } catch (BadTypeException | InvalidExpressionException e) {
+        view.setAnswer("Invalid");
       }
     });
   }

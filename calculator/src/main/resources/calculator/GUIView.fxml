@@ -8,8 +8,8 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.Pane?>
 
-<BorderPane fx:id="borderPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="218.0" prefWidth="426.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1">
-   <left>
+<BorderPane fx:id="borderPane" fx:controller="calculator.GuiView" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="218.0" prefWidth="426.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1">
+   <center>
       <Pane fx:id="mainPane" prefHeight="289.0" prefWidth="430.0" style="-fx-background-color: violet;" BorderPane.alignment="CENTER">
          <children>
             <RadioButton fx:id="infixButton" layoutX="14.0" layoutY="143.0" mnemonicParsing="false" selected="true" text="Infix">
@@ -22,9 +22,8 @@
             <Label fx:id="calcTitle" layoutX="186.0" layoutY="14.0" text="Calculator" />
             <Label fx:id="expressionText" layoutX="64.0" layoutY="59.0" prefHeight="17.0" prefWidth="63.0" text="Expression:" />
             <Label fx:id="answerText" layoutX="78.0" layoutY="101.0" prefHeight="17.0" prefWidth="46.0" text="Answer:" />
-            <Label fx:id="answerTextBox" layoutX="140.0" layoutY="99.0" prefHeight="22.0" prefWidth="147.0" />
-            <Button fx:id="resetButton" layoutX="327.0" layoutY="178.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="72.0" text="Reset" />
+            <TextField fx:id="answerTextBox" editable="false" layoutX="138.0" layoutY="97.0" />
          </children>
       </Pane>
-   </left>
+   </center>
 </BorderPane>
