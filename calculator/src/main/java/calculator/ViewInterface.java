@@ -26,7 +26,7 @@ public interface ViewInterface {
    * addCalcObserver is used in the controller to observe the calculation.
    * @param observer which is what does the observing.
    */
-  public void addCalcObserver(Runnable observer);
+  public void addCalcObserver(Observer observer);
   
   /**
    * addTypeObserver is used in the controller to observe the type being change.

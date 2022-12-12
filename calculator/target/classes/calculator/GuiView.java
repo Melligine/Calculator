@@ -1,10 +1,17 @@
 package calculator;
 
+import java.util.function.Consumer;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Toggle;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 
@@ -13,36 +20,73 @@ import javafx.scene.layout.Pane;
  * @author Zayn Rashid
  *
  */
-public class GuiView {
+public class GuiView implements ViewInterface {
+  
+  @Override
+  public String getExpression() {
+    return expressionTextBox.getText();
+  }
 
-    @FXML
-    private Label answerText;
+  @Override
+  public void setAnswer(String answer) {
+    answerText.setText(answer);
+  }
 
-    @FXML
-    private TextField answerTextBox;
+  @Override
+  public void addCalcObserver(Observer observer) {
+    calculateButton.setOnAction(new EventHandler<ActionEvent>() {
+      @Override
+      public void handle(ActionEvent event) {
+        (observer).tellObserver();
+      }
+    });
+    
+  }
 
-    @FXML
-    private BorderPane borderPane;
+  @Override
+  public void addTypeObserver(Consumer<OpType> consumer) {
+    calculatorType.selectedToggleProperty().addListener(new ChangeListener<Toggle>() {
+      @Override
+      public void changed(ObservableValue<? extends Toggle> observable, Toggle from, Toggle to) {
+        consumer.accept(to == infixButton ? OpType.INFIX : OpType.REVPOLISH);
+      }
+    });
+    
+  }
 
-    @FXML
-    private Label calcTitle;
+  @FXML
+  private Label answerText;
 
-    @FXML
-    private Button calculateButton;
+  @FXML
+  private TextField answerTextBox;
 
-    @FXML
-    private Label expressionText;
+  @FXML
+  private BorderPane borderPane;
 
-    @FXML
-    private TextField expressionTextBox;
+  @FXML
+  private Label calcTitle;
 
-    @FXML
-    private RadioButton infixButton;
+  @FXML
+  private Button calculateButton;
 
-    @FXML
-    private Pane mainPane;
+  @FXML
+  private ToggleGroup calculatorType;
 
-    @FXML
-    private RadioButton reversePolishButton;
+  @FXML
+  private Label expressionText;
+
+  @FXML
+  private TextField expressionTextBox;
+
+  @FXML
+  private RadioButton infixButton;
+
+  @FXML
+  private Pane mainPane;
+
+  @FXML
+  private RadioButton reversePolishButton;
+
+  
 
 }
