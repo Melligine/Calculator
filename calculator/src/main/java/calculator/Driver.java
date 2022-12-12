@@ -11,24 +11,22 @@ import javafx.stage.Stage;
  * @author Zayn Rashid
  *
  */
-public class Driver extends Application {
+public class Driver {
   
   /**
    * main is actually what runs the the calculator.
    * @param args is the argument passed in when the program is called.
    */
   public static void main(String[] args) {
-    launch(args);
+    
+    System.out.println("hello");
+    ViewInterface view;
+    view = GuiView.getInstance();
+    System.out.println("hello");
 
-  }
-
-  @Override
-  public void start(Stage primaryStage) throws Exception {
-    Pane pane = FXMLLoader.load(getClass().getResource("GUIView.fxml"));
-    Scene scene = new Scene(pane, 430, 218);
-    primaryStage.setScene(scene);
-    primaryStage.show();
-
+    CalcModel model = new CalcModel();
+   
+    new CalcController(model, view);
   }
 
 

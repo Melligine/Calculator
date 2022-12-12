@@ -8,10 +8,22 @@ package calculator;
  *
  */
 public class CalcController {
-  CalcModel model = new CalcModel();
+  CalcModel model;
   ViewInterface view;
-  boolean isInfix;
-  
+  boolean isInfix = true;
+
+  public CalcController(CalcModel model2, ViewInterface view2) {
+    model = model2;
+    view = view2;
+    System.out.println("REached view try block");
+    try {
+      view(view);
+    } catch (BadTypeException | InvalidExpressionException e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+  }
+
   /**
    * This method handles the result of the expression being calculated.
    * @throws BadTypeException when the type is invalid.
@@ -30,10 +42,10 @@ public class CalcController {
    */
   public void expressionType(OpType type) throws BadTypeException, InvalidExpressionException {
     view.setAnswer("The type has now changed to " + type);
-    if (type.equals(OpType.REVPOLISH)) {
-      isInfix = false;
-    } else {
+    if (type.equals(OpType.INFIX)) {
       isInfix = true;
+    } else {
+      isInfix = false;
     }
   }
   

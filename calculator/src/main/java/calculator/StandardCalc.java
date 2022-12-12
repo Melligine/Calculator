@@ -60,23 +60,23 @@ public class StandardCalc implements Calculator {
       throw new InvalidExpressionException("Invalid Expression, not long enough.");
     }
     
-    for (String number : expression) {
-      Symbol symbol = Symbol.toSymbol(number);
+    for (String ops : expression) {
+      Symbol symbol = Symbol.toSymbol(ops);
       
-      if (number.matches("[0-9]+")) {
-        string.append(number).append(" ");
-      } else if (operators.contains(number)) {
+      if (ops.matches("[0-9]+")) {
+        string.append(ops).append(" ");
+      } else if (operators.contains(ops)) {
         values.push(symbol);
-      } else if (number.equals("(")) {
+      } else if (ops.equals("(")) {
         values.push(symbol); 
-      } else if (number.equals(")")) {
+      } else if (ops.equals(")")) {
         while (!values.isEmpty() && !values.top().equals(Symbol.LEFT_BRACKET)) {
           string.append(values.pop()).append(" ");
         }
         values.pop();
       } else {
-        while (!values.isEmpty() && getPrecedence(number) <= getPrecedence(values.top().toString()) 
-            && operatorCheck(number)) {
+        while (!values.isEmpty() && getPrecedence(ops) <= getPrecedence(values.top().toString()) 
+            && operatorCheck(ops)) {
           string.append(values.pop()).append(" ");
         }
         values.push(symbol);
