@@ -110,9 +110,9 @@ public class AsciiView implements ViewInterface {
   /**
    * A hook to allow the answer to be displayed.
    * 
-   * @param a the evaluated answer.
+   * @param answer the evaluated answer.
    */
-  public void setAnswer(String a) {
+  public void setAnswer(String answer) {
     System.out.println("Answer is just around the corner");
   }
 

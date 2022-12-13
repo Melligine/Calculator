@@ -79,11 +79,11 @@ public class GuiView implements ViewInterface {
   }
 
   @Override
-  public void addTypeObserver(Consumer<OpType> type) {
+  public void addTypeObserver(Consumer<OpType> consumer) {
     this.calculatorType.selectedToggleProperty().addListener(new ChangeListener<Toggle>() {
       @Override
       public void changed(ObservableValue<? extends Toggle> observable, Toggle from, Toggle to) {
-        type.accept(to == infixButton ? OpType.INFIX : OpType.REVPOLISH);
+        consumer.accept(to == infixButton ? OpType.INFIX : OpType.REVPOLISH);
       }
     });
   }
