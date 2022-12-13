@@ -12,9 +12,14 @@ public class Driver {
    * @param args is the argument passed in when the program is called.
    */
   public static void main(String[] args) {
-    CalcController controller = new CalcController();
     
-    Launcher.startJavaFX(controller, args);
+    if (System.console() != null) {
+      AsciiView v = new AsciiView();
+      new CalcController(v);
+      v.menu();
+    } else {
+      Launcher.startJavaFX(new CalcController(), args);
+    }
     
   }
 
