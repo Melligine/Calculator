@@ -60,16 +60,26 @@ public class GuiView implements ViewInterface {
   @FXML
   private RadioButton reversePolishButton;
 
+  /**
+   * This method takes the expression typed into the text box and returns it so it can be 
+   * calculated.
+   */
   @Override
   public String getExpression() {
     return expressionTextBox.getText();
   }
 
+  /**
+  * This method sets the answer on the Guiview.
+  */
   @Override
   public void setAnswer(String answer) {
     answerTextBox.setText(answer);
   }
 
+  /**
+   * When the button is pressed it will tell the Observer.
+   */
   @Override
   public void addCalcObserver(Observer calc) {
     calculateButton.setOnAction(new EventHandler<ActionEvent>() {
@@ -81,6 +91,9 @@ public class GuiView implements ViewInterface {
     });
   }
 
+  /**
+   * This method is what allows you to switch between calculator types as well as telling you.
+   */
   @Override
   public void addTypeObserver(Consumer<OpType> consumer) {
     this.calculatorType.selectedToggleProperty().addListener(new ChangeListener<Toggle>() {
