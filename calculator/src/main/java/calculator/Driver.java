@@ -2,7 +2,9 @@ package calculator;
 
 /**
  * Driver is what actually allows the program to run.
- * @author Zayn Rashid
+ * this Driver class was adapted from dave's code in MVC-separated found in https://moodle.royalholloway.ac.uk/course/view.php?id=1470&sectionid=141860
+ * File name: $HeadURL: https://svn.cs.rhul.ac.uk/personal/dave/CS2800Examples/MVC-separated/trunk/src/main/java/calculator/cs2800/Driver.java $
+ * @author dave adapted by Zayn Rashid
  *
  */
 public class Driver {
