@@ -57,22 +57,27 @@ public class StandardCalc implements Calculator {
     String[] expression = what.split(" ");
     StringBuilder string = new StringBuilder();
 
+    //Checks if the expression could be invalid.
     if (what.contains("/ 0")) {
       throw new InvalidExpressionException("Invalid Expression, you cannot divide by 0.");
     } else if (expression.length < 3) {
       throw new InvalidExpressionException("Invalid Expression, not long enough.");
     }
-
+    
+    //Goes through the array of strings. 
     for (String ops : expression) {
       Symbol symbol = Symbol.toSymbol(ops);
-
+      
+      //Checks if it is a number and if it is then it adds a space.
       if (ops.matches("[0-9]+")) {
         string.append(ops).append(" ");
       } else if (operators.contains(ops)) {
         values.push(symbol);
+        //If the string is a left bracket then push it.
       } else if (ops.equals("(")) {
         values.push(symbol);
       } else if (ops.equals(")")) {
+        //Checks if top operator is a left bracket and if it is then pop and add it onto the string.
         while (!values.isEmpty() && !values.top().equals(Symbol.LEFT_BRACKET)) {
           string.append(values.pop()).append(" ");
         }
@@ -85,10 +90,13 @@ public class StandardCalc implements Calculator {
         values.push(symbol);
       }
     }
+    //when the stack is not empty pop whatever is there and add it to the string.
     while (!values.isEmpty()) {
       string.append(values.pop()).append(" ");
     }
+    //Deletes the last space in the string in order for it to be able to be calculated correctly.
     string.deleteCharAt(string.length() - 1);
+    //Returns the answer which had been calculated in reverse polish first.
     return rpCalc.evaluate(string.toString());
   }
 
