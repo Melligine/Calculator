@@ -1,8 +1,8 @@
 package calculator;
 
 /**
- * This class is an implementation of the Calculator interface and uses a shunting yard algorithm 
- * to convert infix to reverse polish which is then calculated by RevPolishCalc.
+ * This class is an implementation of the Calculator interface and uses a shunting yard algorithm to
+ * convert infix to reverse polish which is then calculated by RevPolishCalc.
  * 
  * @author Zayn Rashid
  *
@@ -12,25 +12,27 @@ public class StandardCalc implements Calculator {
   public OpStack values = new OpStack();
   public RevPolishCalc rpCalc = new RevPolishCalc();
   public char ch = ' ';
-  
+
   /**
-   * This method sets the precedence of each operator and is used to see
-   * what operation the calculator should do first.
+   * This method sets the precedence of each operator and is used to see what operation the
+   * calculator should do first.
+   * 
    * @param ch is the the operator being checked.
    * @return The precedence of operator.
    */
   public int getPrecedence(String ch) {
     if (ch == "+" || ch == "-") {
       return 1;
-    }  else if (ch == "*" || ch == "/") {
+    } else if (ch == "*" || ch == "/") {
       return 2;
-    }  else {
+    } else {
       return 0;
     }
   }
-  
+
   /**
    * This checks if the operator given is actually an operator.
+   * 
    * @param ch is the operator being checked.
    * @return True if it is an operator and False if it is not.
    */
@@ -41,9 +43,10 @@ public class StandardCalc implements Calculator {
       return false;
     }
   }
-  
+
   /**
    * Converts an Infix expression to reverse polish.
+   * 
    * @return the fully evaluated equation that had been converted to reverse polish.
    * @throws InvalidExpressionException when the expression is invalid.
    * @throws BadTypeException when the wrong type is used.
@@ -53,29 +56,29 @@ public class StandardCalc implements Calculator {
     String operators = ("+-*/");
     String[] expression = what.split(" ");
     StringBuilder string = new StringBuilder();
-    
+
     if (what.contains("/ 0")) {
       throw new InvalidExpressionException("Invalid Expression, you cannot divide by 0.");
     } else if (expression.length < 3) {
       throw new InvalidExpressionException("Invalid Expression, not long enough.");
     }
-    
+
     for (String ops : expression) {
       Symbol symbol = Symbol.toSymbol(ops);
-      
+
       if (ops.matches("[0-9]+")) {
         string.append(ops).append(" ");
       } else if (operators.contains(ops)) {
         values.push(symbol);
       } else if (ops.equals("(")) {
-        values.push(symbol); 
+        values.push(symbol);
       } else if (ops.equals(")")) {
         while (!values.isEmpty() && !values.top().equals(Symbol.LEFT_BRACKET)) {
           string.append(values.pop()).append(" ");
         }
         values.pop();
       } else {
-        while (!values.isEmpty() && getPrecedence(ops) <= getPrecedence(values.top().toString()) 
+        while (!values.isEmpty() && getPrecedence(ops) <= getPrecedence(values.top().toString())
             && operatorCheck(ops)) {
           string.append(values.pop()).append(" ");
         }
@@ -87,6 +90,6 @@ public class StandardCalc implements Calculator {
     }
     string.deleteCharAt(string.length() - 1);
     return rpCalc.evaluate(string.toString());
-  } 
+  }
 
 }

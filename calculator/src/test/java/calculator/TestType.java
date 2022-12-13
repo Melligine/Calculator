@@ -4,9 +4,9 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 class TestType {
-  
- 
-  // Test 1 
+
+
+  // Test 1
   // This tests to see if the toString will return the type that is inputed.
   // Should return the type that is inputed.
   @Test

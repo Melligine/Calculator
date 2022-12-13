@@ -29,9 +29,9 @@ public enum Symbol {
   public String toString() {
     return this.symbol;
   }
-  
+
   /**
-   * Reverse tostring, returns the symbol represented by the string provided. 
+   * Reverse tostring, returns the symbol represented by the string provided.
    * 
    * @param string represented by string
    * @return symbol

@@ -9,9 +9,9 @@ import java.util.EmptyStackException;
  *
  */
 public class StrStack {
-  
+
   private Stack strStack;
-  
+
   /**
    * Constructor to initialise strStack.
    * 
@@ -19,7 +19,7 @@ public class StrStack {
   public StrStack() {
     this.strStack = new Stack();
   }
-  
+
   /**
    * The push method pushes an element on to the top of the stack.
    * 
@@ -28,7 +28,7 @@ public class StrStack {
   public void push(String i) {
     strStack.push(new Entry(i));
   }
-  
+
   /**
    * The pop method removes an element from the top of the stack.
    * 
@@ -38,7 +38,7 @@ public class StrStack {
   public String pop() throws BadTypeException, EmptyStackException {
     return strStack.pop().getString();
   }
-  
+
   /**
    * The isEmpty method checks if the stack is empty.
    * 
@@ -47,7 +47,7 @@ public class StrStack {
   public boolean isEmpty() {
     return strStack.size() == 0;
   }
-  
+
   /**
    * Top method returns object at the top of the stack.
    * 
@@ -56,5 +56,5 @@ public class StrStack {
   public String top() throws BadTypeException, EmptyStackException {
     return strStack.top().getString();
   }
-  
+
 }

@@ -16,9 +16,12 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 
 /**
- * GuiView controls what happens in the GUI as well as being responsible for creating it.
- * The code was adapted from Dave's code in MVC-Separated in https://moodle.royalholloway.ac.uk/course/view.php?id=1470&sectionid=141860.
- * File name: $HeadURL: https://svn.cs.rhul.ac.uk/personal/dave/CS2800Examples/MVC-separated/trunk/src/main/java/calculator/cs2800/JavafxView.java $
+ * GuiView controls what happens in the GUI as well as being responsible for creating it. The code
+ * was adapted from Dave's code in MVC-Separated in
+ * https://moodle.royalholloway.ac.uk/course/view.php?id=1470&sectionid=141860. File name: $HeadURL:
+ * https://svn.cs.rhul.ac.uk/personal/dave/CS2800Examples/MVC-separated/trunk/src/main/java/calculator/cs2800/JavafxView.java
+ * $
+ * 
  * @author dave adapted by Zayn Rashid
  */
 

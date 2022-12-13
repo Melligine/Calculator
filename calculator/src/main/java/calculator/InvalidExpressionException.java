@@ -12,7 +12,7 @@ public class InvalidExpressionException extends Exception {
   /**
    * custom errorMessage extends InvalidExpressionException.
    * 
-   * @param errorMessage     errorMessage for InvalidExpressionException
+   * @param errorMessage errorMessage for InvalidExpressionException
    */
   public InvalidExpressionException(String errorMessage) {
     super(errorMessage);

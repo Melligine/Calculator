@@ -8,11 +8,11 @@ package calculator;
  */
 public class BadTypeException extends Exception {
   private static final long serialVersionUID = 1L;
-  
+
   /**
    * custom errorMessage extends BadTypeException.
    * 
-   * @param errorMessage     errorMessage for BadTypeException
+   * @param errorMessage errorMessage for BadTypeException
    */
   public BadTypeException(String errorMessage) {
     super(errorMessage);

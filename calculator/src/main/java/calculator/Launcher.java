@@ -7,9 +7,12 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 /**
- * A class used as an way to bootstrap the JavaFX framework.
- * This code was adapted from dave's code in MVC-separated found at https://moodle.royalholloway.ac.uk/course/view.php?id=1470&sectionid=141860
- * File name: $HeadURL: https://svn.cs.rhul.ac.uk/personal/dave/CS2800Examples/MVC-separated/trunk/src/main/java/calculator/cs2800/Launcher.java $
+ * A class used as an way to bootstrap the JavaFX framework. This code was adapted from dave's code
+ * in MVC-separated found at
+ * https://moodle.royalholloway.ac.uk/course/view.php?id=1470&sectionid=141860 File name: $HeadURL:
+ * https://svn.cs.rhul.ac.uk/personal/dave/CS2800Examples/MVC-separated/trunk/src/main/java/calculator/cs2800/Launcher.java
+ * $
+ * 
  * @author dave adapted by Zayn Rashid
  *
  */

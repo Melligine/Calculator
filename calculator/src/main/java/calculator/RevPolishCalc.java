@@ -1,7 +1,7 @@
 package calculator;
 
 /**
- * This class evaluates Reverse polish string expressions. 
+ * This class evaluates Reverse polish string expressions.
  * 
  * @author Zayn Rashid
  *
@@ -9,20 +9,21 @@ package calculator;
 public class RevPolishCalc implements Calculator {
 
   public NumStack values = new NumStack();
-  
+
   /**
    * the evaluate() method takes a string expression and returns the answer to it.
-   * @param what   String expression
+   * 
+   * @param what String expression
    * @return result
    */
   public float evaluate(String what) throws InvalidExpressionException, BadTypeException {
-    
+
     String[] expression = what.split(" ");
     String operators = ("+-*/");
-    
+
     if (what.contains("/ 0")) {
       throw new InvalidExpressionException("Invalid Expression, you cannot divide by 0.");
-    } 
+    }
 
     for (String number : expression) {
       float number1;

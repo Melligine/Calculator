@@ -11,7 +11,7 @@ import java.util.EmptyStackException;
 public class NumStack {
 
   private Stack numStack;
-  
+
   /**
    *Constructor to initialise numStack.
    * 
